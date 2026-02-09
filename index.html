@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mission Love 🐾</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* PANTALLAS */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    color: white;
+}
+
+.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* PORTADA */
+#cover {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* ROMÁNTICO */
+#quiz, #final {
+    background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+}
+
+/* CAJA */
+.box {
+    background: rgba(255,255,255,0.18);
+    padding: 30px;
+    border-radius: 30px;
+    max-width: 750px;
+}
+
+/* TEXTOS */
+h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 6px #000;
+}
+
+.question {
+    font-size: 2.2em;
+    margin-bottom: 25px;
+}
+
+/* BOTONES */
+button {
+    padding: 14px 32px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 10px;
+    font-family: 'Dancing Script', cursive;
+}
+
+.play-btn {
+    background: #ffd60a;
+    color: #000;
+    font-weight: bold;
+}
+
+.option {
+    background: rgba(255,255,255,0.95);
+    color: #000;
+    width: 100%;
+    max-width: 420px;
+}
+
+.yes {
+    background: #2ecc71;
+    color: white;
+    font-size: 1.6em;
+    animation: heartbeat 2s infinite;
+    animation-delay: 2s;
+}
+
+.no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+}
+
+/* FINAL */
+.final-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.4em;
+    opacity: 0;
+    animation: fadeUp 1.6s ease forwards;
+}
+
+.final-question {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6em;
+    margin-top: 25px;
+    opacity: 0;
+    animation: zoomIn 1.2s ease forwards;
+    animation-delay: 1.6s;
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* CONFETI REAL */
+.confetti {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 14px;
+    opacity: 0.9;
+    animation-name: confetti-fall;
+    animation-timing-function: ease-out;
+}
+
+@keyframes confetti-fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="screen active" id="cover">
+    <h1>🎮 MISSION LOVE 01 🎮</h1>
+    <p style="font-size:1.6em">
+        Operación secreta 🕹️<br>
+        Objetivo: conquistar un corazón 💥
+    </p>
+    <button class="play-btn" onclick="startGame()">▶ PLAY</button>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz">
+    <div class="box">
+        <div class="question" id="question"></div>
+        <div id="options"></div>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+    <div class="box">
+        <p class="final-text">
+            Mi Pequis…<br><br>
+            Así como Luffy siguió su sueño sin miedo al mar,<br>
+            yo quiero seguir caminando contigo 🐾<br><br>
+            No prometo tesoros ni mapas perfectos,<br>
+            pero sí aventuras, risas y mi corazón en cada paso 💖
+        </p>
+
+        <div class="final-question">
+            ¿Quieres ser mi San Valentín? 🐾💘
+        </div>
+
+        <button class="yes" onclick="celebrate()">Sí</button>
+        <button class="no" id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+const quizData = [
+    {
+        q: "🐾 ¿Cómo te digo de cariño? 🐾",
+        options: ["amor", "amorcito", "pequis", "almuercito"],
+        correct: "pequis"
+    },
+    {
+        q: "🐾 ¿Qué personaje te gusta que imite o haga la voz? 🐾",
+        options: ["Stich", "Pluto", "Snoopy", "Golum"],
+        correct: "Stich"
+    },
+    {
+        q: "🐾 ¿Qué es lo que más me gusta comer? 🐾",
+        options: ["ceviche", "cualquier cosa con carne", "a la pequis", "pollo a la brasa"],
+        correct: "cualquier cosa con carne"
+    },
+    {
+        q: "🐾 ¿A dónde fuimos de viaje primero? 🐾",
+        options: ["Cusco", "Tacna", "Arica", "Arequipa"],
+        correct: "Arequipa"
+    },
+    {
+        q: "🐾 ¿Cuál es nuestra fecha especial? 🐾",
+        options: ["27 de enero", "27 de julio", "27 de diciembre", "27 de agosto"],
+        correct: "27 de julio"
+    }
+];
+
+let current = 0;
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+
+function startGame() {
+    cover.classList.remove("active");
+    quiz.classList.add("active");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    questionEl.innerText = quizData[current].q;
+    optionsEl.innerHTML = "";
+    quizData[current].options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if (opt === quizData[current].correct) {
+                btn.style.background = "#2ecc71";
+                btn.style.color = "white";
+                setTimeout(next, 600);
+            } else {
+                btn.style.background = "#e74c3c";
+                btn.style.color = "white";
+            }
+        };
+        optionsEl.appendChild(btn);
+    });
+}
+
+function next() {
+    current++;
+    if (current < quizData.length) loadQuestion();
+    else {
+        quiz.classList.remove("active");
+        final.classList.add("active");
+    }
+}
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+function celebrate() {
+    for (let i = 0; i < 120; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.backgroundColor = ["#ff4d6d","#ffd60a","#2ecc71","#74c0fc"][Math.floor(Math.random()*4)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
